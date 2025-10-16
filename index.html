@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Engineer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-style: color white;
+        }
+
+        body {
+            /* background-color: #0a0a0a; */
+            color: #f1f1f1;
+            overflow-x: hidden;
+        }
+
+        /* Video Background */
+        #video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            /* opacity: 0.4; */
+        }
+
+        /* Video Controls */
+        .video-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+
+        .video-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            /* background: rgba(30, 30, 30, 0.7); */
+            border: 2px solid rgba(108, 99, 255, 0.5);
+            /* color: white; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .video-btn:hover {
+            background: rgba(108, 99, 255, 0.7);
+            transform: scale(1.1);
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* background: rgba(10, 10, 10, 0.85); */
+            z-index: -1;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            /* background-color: rgba(10, 10, 10, 0.7); */
+            backdrop-filter: blur(10px);
+            transition: background-color 0.3s;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #6c63ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #f1f1f1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, #6c63ff, #ff6b6b);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #6c63ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #6c63ff, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: slideInFromLeft 1s ease-out;
+            
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #ccc;
+            animation: slideInFromRight 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: #aaa;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(to right, #6c63ff, #ff6b6b);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 5%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            color: #f1f1f1;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #6c63ff, #ff6b6b);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .profile-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* .profile-img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 50px 50px rgba(0, 0, 0, 0.5);
+            transition: transform 0.5s;
+            position: relative;
+            z-index: 2;
+        } */
+
+        /* .profile-img:hover {
+            transform: translateY(-10px);
+        } */
+
+        .profile-frame {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid #6c63ff;
+            border-radius: 25px;
+            z-index: 1;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.3;
+                transform: scale(1.05);
+            }
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #6c63ff;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            color: #ccc;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: rgba(30, 30, 30, 0.7);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            color: #f1f1f1;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(108, 99, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .skill-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #6c63ff;
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid rgba(108, 99, 255, 0.2);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to right, #6c63ff, #ff6b6b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(108, 99, 255, 0.3), rgba(255, 107, 107, 0.3));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .project-card:hover .project-img::after {
+            opacity: 1;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info p {
+            color: #aaa;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .project-tags span {
+            background: rgba(64, 63, 64, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #6c63ff;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.8rem;
+            background: rgba(30, 30, 30, 0.7);
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #6c63ff;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 10, 0.9);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: #f1f1f1;
+            font-size: 1.5rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #6c63ff;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-controls {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Background -->
+    <video id="video-bg" autoplay muted loop>
+        <source src="https://www.pexels.com/download/video/18458403/" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Video Controls -->
+    <div class="video-controls">
+        <div class="video-btn" id="play-pause">
+            <i class="fas fa-pause"></i>
+        </div>
+        <div class="video-btn" id="volume">
+            <i class="fas fa-volume-up"></i>
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">Amaya<span>Portfolio</span></a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Hello, I'm Amaya Anusarani</h1>
+            <h2>Business Analyst | Software Engineering Background</h2>
+            <p>I’m a software engineer with a growing focus on business analysis. I bridge the gap between technical solutions and business needs by analyzing requirements, designing efficient processes, and collaborating with teams to deliver impactful software solutions.</p>
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title" style="color: #f1f1f1;">About Me</h2>
+        <div class="about-content">
+            <div class="profile-container">
+                <div class="profile-frame"></div>
+                <!-- Replace the div below with your actual profile picture -->
+                <div class="profile-img" 
+     style="height: 400px; 
+            background: linear-gradient(transparent), 
+                        url('https://ik.imagekit.io/njjpywgrr/e4292667-17a0-414b-b0d2-1664347a1847.JPG?updatedAt=1760541926578'); 
+            background-size: cover; 
+            background-position: center; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 1.5rem;
+            border-radius: 10px;">
+  
+</div>
+            </div>
+            <div class="about-text">
+                <h3>Business Analyst | Software Engineering Background</h3>
+                <p>I’m a passionate Software Engineering student with a strong interest in Business Analysis.</p>
+                <p>I enjoy understanding how businesses work, identifying problems, and transforming ideas into practical digital solutions.</p>
+                <p>With my technical foundation in software development and growing expertise in requirement gathering, process analysis, and documentation, I aim to bridge the gap between business needs and technology. I love collaborating with teams, analyzing data, and ensuring that every solution adds real value to users and organizations.</p>
+                <p>I’m always eager to learn, adapt, and take on challenges that help me grow as a future Business Analyst in the tech industry.</p>
+                <a href="https://ik.imagekit.io/njjpywgrr/amaya%20anusarani-2.pdf?updatedAt=1760547949423" class="btn" download="Amaya_Anusarani_CV.pdf">Download CV</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">My Skills</h2>
+        <div class="skills-container">
+            <div class="skill-card">
+                <i class="fas fa-code"></i>
+                <h3 style="color: #aaa;">Frontend Development</h3>
+                <p>React, Boostrap, TypeScript, HTML5, CSS3, SASS</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-server"></i>
+                <h3 style="color: #aaa;">Backend Development</h3>
+                <p>Node.js, Java, REST APIs</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-database"></i>
+                <h3 style="color: #aaa;">Databases</h3>
+                <p>MySQL, PostgreSQL, MongoDB, Firebase, Superbase</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-cloud"></i>
+                <h3 style="color: #aaa;">Cloud & DevOps</h3>
+                <p>AWS, Docker</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-search"></i>
+                <h3 style="color: #aaa;">Research & Problem Solving</h3>
+                <p>Technical research, Root cause analysis, Solution design</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-chart-line"></i>
+                <h3 style="color: #aaa;">Business Analysis</h3>
+                <p>Requirements gathering, Process mapping, Stakeholder management</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">My Projects</h2>
+        <div class="projects-grid">
+  <div class="project-card">
+    <div class="project-img">
+      <img src="https://ik.imagekit.io/njjpywgrr/Screenshot%202025-07-19%20at%2018.21.14.jpg?updatedAt=1752929901347" 
+           alt="E-Commerce Platform" 
+           style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+    </div>
+    <div class="project-info">
+      <h3>Scalable E-Commerce Solution</h3>
+      <p>Full-stack e-commerce platform with microservices architecture, payment integration, and admin dashboard.</p>
+      <div class="project-tags">
+        <span>React</span>
+        <span>Node.js</span>
+        <span>MongoDB</span>
+        <span>Docker</span>
+      </div>
+    </div>
+  </div>
+
+
+            <div class="project-card">
+    <div class="project-img">
+      <img src="https://ik.imagekit.io/njjpywgrr/Screenshot%202025-07-19%20at%2017.27.33.jpg?updatedAt=1752926439088" 
+           alt="Harbor Management" 
+           style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+    </div>
+    <div class="project-info">
+      <h3>Harbor Management System</h3>
+      <p>FA web-based system designed to streamline harbor operations, including ship scheduling, cargo tracking, and staff management with secure database integration.</p>
+      <div class="project-tags">
+        <span>React</span>
+        <span>Node.js</span>
+        <span>Firebase</span>
+        <span>Docker</span>
+      </div>
+    </div>
+  </div>
+
+            <div class="project-card">
+    <div class="project-img">
+      <img src="https://ik.imagekit.io/njjpywgrr/IMG_0427.jpg?updatedAt=1760543867929" 
+           alt="E-Commerce Platform" 
+           style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+    </div>
+    <div class="project-info">
+      <h3>HRIS System</h3>
+      <p>A Human Resource Information System designed to manage employee data, attendance, payroll, and performance tracking with role-based access and reporting features.</p>
+      <div class="project-tags">
+        <span>Boostrap</span>
+        <span>PHP</span>
+        <span>MySql</span>
+        <span>Docker</span>
+      </div>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>Email</h3>
+                        <p>amayasamarawicrama@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>Phone</h3>
+                        <p>+94 76 106 2014</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h3>Location</h3>
+                        <p>Colombo,Sri Lanka</p>
+                    </div>
+                </div>
+            </div>
+            <!-- <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" placeholder="Enter your message"></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form> -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://github.com/AmayaSamarawikcrama"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/amaya-samarawikcrama-94a017286/"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.behance.net/samarawamaya"><i class="fab fa-behance"></i></a>
+        </div>
+        <p class="copyright">© 2025 Amaya Anusarani. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Video Controls
+        const video = document.getElementById('video-bg');
+        const playPauseBtn = document.getElementById('play-pause');
+        const volumeBtn = document.getElementById('volume');
+        
+        // Play/Pause functionality
+        playPauseBtn.addEventListener('click', function() {
+            if (video.paused) {
+                video.play();
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                video.pause();
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        });
+        
+        // Volume toggle functionality
+        volumeBtn.addEventListener('click', function() {
+            if (video.muted) {
+                video.muted = false;
+                volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            } else {
+                video.muted = true;
+                volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            }
+        });
+        
+        // Ensure video plays automatically (some browsers require this)
+        document.addEventListener('DOMContentLoaded', function() {
+            video.play().catch(function(error) {
+                console.log("Auto-play was prevented: ", error);
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.backgroundColor = 'rgba(10, 10, 10, 0.95)';
+            } else {
+                nav.style.backgroundColor = 'rgba(10, 10, 10, 0.7)';
+            }
+        });
+
+        // Add animation to elements when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 1s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.skill-card, .project-card, .contact-item').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+
+        // Handle video loading issues
+        video.addEventListener('error', function() {
+            console.log("Error loading video. Using fallback background.");
+            document.body.style.background = "linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e)";
+        });
+    </script>
+</body>
+</html>
